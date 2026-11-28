@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ViaCheck.Views.InicioPage"
+             Title="Inicio"
+             BackgroundColor="{StaticResource NfFondo}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32,24" Spacing="18" MaximumWidthRequest="980">
+
+            <!-- Encabezado con la marca -->
+            <Border Style="{StaticResource NfTarjetaStyle}" BackgroundColor="{StaticResource NfNavy}" Stroke="{StaticResource NfNavy}" Padding="28,22">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="24">
+                    <Border BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,8" VerticalOptions="Center">
+                        <Image Source="nexofin_logo.png" HeightRequest="80" Aspect="AspectFit" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="6">
+                        <Label Text="ViaCheck" FontSize="34" FontAttributes="Bold" TextColor="White" />
+                        <Label Text="Simulador Financiero de Viabilidad para E-Commerce" FontSize="16" TextColor="{StaticResource NfTeal}" />
+                        <Label Text="«Antes de invertir en publicidad, comprueba si vas a ganar.»" FontSize="14" FontAttributes="Italic" TextColor="#CBD5E1" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Qué hace la app -->
+            <Label Text="¿Qué calcula ViaCheck?" Style="{StaticResource NfSeccion}" />
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14">
+                <Border Style="{StaticResource NfTarjetaStyle}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Margen neto" FontAttributes="Bold" TextColor="{StaticResource NfNavy}" FontSize="16" />
+                        <Label Text="Resta comisiones de pasarela, envío, empaque y publicidad al precio de venta." Style="{StaticResource NfNota}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource NfTarjetaStyle}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="ROI de la campaña" FontAttributes="Bold" TextColor="{StaticResource NfNavy}" FontSize="16" />
+                        <Label Text="Mide cuánto gana o pierde el negocio por cada dólar invertido en anuncios." Style="{StaticResource NfNota}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource NfTarjetaStyle}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="CAC máximo" FontAttributes="Bold" TextColor="{StaticResource NfNavy}" FontSize="16" />
+                        <Label Text="Indica cuánto puedes pagar como máximo por conseguir cada cliente sin perder." Style="{StaticResource NfNota}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Resumen de la base de datos -->
+            <Border Style="{StaticResource NfTarjetaStyle}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                    <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                        <Label Text="Tus escenarios" Style="{StaticResource NfSeccion}" Margin="0" />
+                        <Label x:Name="lblResumen" Text="Cargando…" Style="{StaticResource NfNota}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="Ver escenarios" Style="{StaticResource NfBotonSecundario}"
+                            WidthRequest="170" Clicked="VerEscenarios_Clicked" />
+                </Grid>
+            </Border>
+
+            <Button Text="Comenzar una simulación" Style="{StaticResource NfBotonPrimario}"
+                    HeightRequest="52" FontSize="16" Clicked="Comenzar_Clicked" />
+
+            <Label Text="NexoFin Solutions · Finanzas claras para el comercio digital"
+                   Style="{StaticResource NfEtiqueta}" HorizontalOptions="Center" Margin="0,8,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

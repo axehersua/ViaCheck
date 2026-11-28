@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ViaCheck.Views.EscenariosPage"
+             Title="Escenarios"
+             BackgroundColor="{StaticResource NfFondo}">
+
+    <Grid Padding="24,18" RowDefinitions="Auto,*" RowSpacing="12">
+
+        <VerticalStackLayout Spacing="2">
+            <Label Text="Escenarios guardados" Style="{StaticResource NfTitulo}" />
+            <Label Text="{Binding Resumen}" Style="{StaticResource NfSubtitulo}" />
+        </VerticalStackLayout>
+
+        <!-- Lista de escenarios leídos desde SQLite -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Escenarios}" SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="20" Spacing="8" HorizontalOptions="Center">
+                    <Label Text="Todavía no hay escenarios guardados." Style="{StaticResource NfSeccion}" HorizontalOptions="Center" />
+                    <Label Text="Ve a la pestaña Simulador, llena los datos y presiona «Guardar escenario»."
+                           Style="{StaticResource NfNota}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource NfTarjetaStyle}">
+                        <Grid ColumnDefinitions="6,*,Auto" ColumnSpacing="14">
+                            <!-- Franja de color según el estado -->
+                            <BoxView Color="{Binding ColorEstado}" CornerRadius="3" />
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                <HorizontalStackLayout Spacing="10">
+                                    <Label Text="{Binding Nombre}" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource NfNavy}" />
+                                    <Label Text="{Binding Estado}" FontSize="13" FontAttributes="Bold" TextColor="{Binding ColorEstado}" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding Resumen}" Style="{StaticResource NfNota}" />
+                                <Label Text="{Binding Indicadores}" Style="{StaticResource NfNota}" />
+                                <Label Text="{Binding FechaTexto, StringFormat='Creado: {0}'}" Style="{StaticResource NfEtiqueta}" />
+                            </VerticalStackLayout>
+
+                            <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+                                <Button Text="Editar" Style="{StaticResource NfBotonEditar}"
+                                        CommandParameter="{Binding .}" Clicked="Editar_Clicked" />
+                                <Button Text="Eliminar" Style="{StaticResource NfBotonPeligro}"
+                                        CommandParameter="{Binding .}" Clicked="Eliminar_Clicked" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

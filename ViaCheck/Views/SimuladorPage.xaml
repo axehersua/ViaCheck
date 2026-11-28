@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ViaCheck.Views.SimuladorPage"
+             Title="Simulador"
+             BackgroundColor="{StaticResource NfFondo}">
+
+    <ScrollView>
+        <Grid Padding="24,18" ColumnDefinitions="*,*" ColumnSpacing="20" RowDefinitions="Auto,*" RowSpacing="12">
+
+            <!-- Encabezado -->
+            <VerticalStackLayout Grid.ColumnSpan="2" Spacing="2">
+                <Label Text="{Binding Titulo}" Style="{StaticResource NfTitulo}" />
+                <Label Text="Los resultados se recalculan automáticamente mientras escribes."
+                       Style="{StaticResource NfSubtitulo}" />
+            </VerticalStackLayout>
+
+            <!-- ===== Columna izquierda: formulario (controles stateful) ===== -->
+            <Border Grid.Row="1" Style="{StaticResource NfTarjetaStyle}" VerticalOptions="Start">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Producto" Style="{StaticResource NfSeccion}" />
+                    <Label Text="Nombre del escenario" Style="{StaticResource NfEtiqueta}" />
+                    <Entry Text="{Binding Nombre}" Placeholder="Ej.: Audífonos Bluetooth – Meta Ads" Style="{StaticResource NfEntry}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="4">
+                        <Label Text="Precio de venta (USD)" Style="{StaticResource NfEtiqueta}" />
+                        <Label Grid.Column="1" Text="Costo del producto (USD)" Style="{StaticResource NfEtiqueta}" />
+                        <Entry Grid.Row="1" Text="{Binding PrecioVenta}" Keyboard="Numeric" Placeholder="0.00" Style="{StaticResource NfEntry}" />
+                        <Entry Grid.Row="1" Grid.Column="1" Text="{Binding CostoProducto}" Keyboard="Numeric" Placeholder="0.00" Style="{StaticResource NfEntry}" />
+                    </Grid>
+
+                    <Label Text="Venta y logística" Style="{StaticResource NfSeccion}" />
+                    <Label Text="Pasarela de pago" Style="{StaticResource NfEtiqueta}" />
+                    <Picker Title="Selecciona la pasarela" ItemsSource="{Binding Pasarelas}"
+                            SelectedItem="{Binding Pasarela}" Style="{StaticResource NfPicker}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4">
+                        <Label Text="Comisión de la pasarela (%)" Style="{StaticResource NfEtiqueta}" />
+                        <Label Grid.Column="1" Text="Comisión fija por venta (USD)" Style="{StaticResource NfEtiqueta}" />
+                        <Entry Grid.Row="1" Text="{Binding ComisionPorcentaje}" Keyboard="Numeric" Placeholder="Según tu contrato" Style="{StaticResource NfEntry}" />
+                        <Entry Grid.Row="1" Grid.Column="1" Text="{Binding ComisionFija}" Keyboard="Numeric" Placeholder="0.00" Style="{StaticResource NfEntry}" />
+                        <Label Grid.Row="2" Text="Costo de envío (USD)" Style="{StaticResource NfEtiqueta}" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="Costo de empaque (USD)" Style="{StaticResource NfEtiqueta}" />
+                        <Entry Grid.Row="3" Text="{Binding CostoEnvio}" Keyboard="Numeric" Placeholder="0.00" Style="{StaticResource NfEntry}" />
+                        <Entry Grid.Row="3" Grid.Column="1" Text="{Binding CostoEmpaque}" Keyboard="Numeric" Placeholder="0.00" Style="{StaticResource NfEntry}" />
+                    </Grid>
+
+                    <Label Text="Campaña publicitaria" Style="{StaticResource NfSeccion}" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="4">
+                        <Label Text="Presupuesto (USD)" Style="{StaticResource NfEtiqueta}" />
+                        <Label Grid.Column="1" Text="Costo por clic (USD)" Style="{StaticResource NfEtiqueta}" />
+                        <Label Grid.Column="2" Text="Conversión (%)" Style="{StaticResource NfEtiqueta}" />
+                        <Entry Grid.Row="1" Text="{Binding Presupuesto}" Keyboard="Numeric" Placeholder="0.00" Style="{StaticResource NfEntry}" />
+                        <Entry Grid.Row="1" Grid.Column="1" Text="{Binding CostoPorClic}" Keyboard="Numeric" Placeholder="0.00" Style="{StaticResource NfEntry}" />
+                        <Entry Grid.Row="1" Grid.Column="2" Text="{Binding TasaConversion}" Keyboard="Numeric" Placeholder="0.0" Style="{StaticResource NfEntry}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,10,0,0">
+                        <Button Text="Nuevo" Style="{StaticResource NfBotonSecundario}" Command="{Binding NuevoCommand}" />
+                        <Button Grid.Column="1" Text="Guardar escenario" Style="{StaticResource NfBotonPrimario}" Command="{Binding GuardarCommand}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ===== Columna derecha: resultados (controles stateless) ===== -->
+            <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="12">
+
+                <!-- Alerta visual: verde o rojo -->
+                <Border BackgroundColor="{Binding EstadoFondo}" Stroke="{Binding EstadoColor}" StrokeThickness="2"
+                        StrokeShape="RoundRectangle 12" Padding="18,14">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Ellipse Fill="{Binding EstadoColor}" WidthRequest="34" HeightRequest="34" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{Binding EstadoTexto}" FontSize="22" FontAttributes="Bold" TextColor="{Binding EstadoColor}" />
+                            <Label Text="{Binding EstadoDetalle}" Style="{StaticResource NfNota}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Indicadores -->
+                <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                    <Border Style="{StaticResource NfKpiTarjeta}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Margen de ganancia neto" Style="{StaticResource NfEtiqueta}" />
+                            <Label Text="{Binding MargenNetoTexto}" Style="{StaticResource NfKpi}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource NfKpiTarjeta}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="ROI de la campaña" Style="{StaticResource NfEtiqueta}" />
+                            <Label Text="{Binding RoiTexto}" Style="{StaticResource NfKpi}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource NfKpiTarjeta}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Utilidad neta" Style="{StaticResource NfEtiqueta}" />
+                            <Label Text="{Binding UtilidadTexto}" Style="{StaticResource NfKpi}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Style="{StaticResource NfKpiTarjeta}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Ventas estimadas" Style="{StaticResource NfEtiqueta}" />
+                            <Label Text="{Binding VentasTexto}" Style="{StaticResource NfKpi}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource NfKpiTarjeta}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="CAC real" Style="{StaticResource NfEtiqueta}" />
+                            <Label Text="{Binding CacRealTexto}" Style="{StaticResource NfKpi}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource NfKpiTarjeta}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="CAC máximo permitido" Style="{StaticResource NfEtiqueta}" />
+                            <Label Text="{Binding CacMaximoTexto}" Style="{StaticResource NfKpi}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Punto de equilibrio y detalle -->
+                <Border Style="{StaticResource NfTarjetaStyle}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Punto de equilibrio" Style="{StaticResource NfSeccion}" Margin="0" />
+                        <Label Text="{Binding EquilibrioTexto}" Style="{StaticResource NfNota}" />
+                        <Label Text="{Binding DetalleTexto}" Style="{StaticResource NfEtiqueta}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

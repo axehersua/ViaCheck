@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ===== Colores de la marca NexoFin ===== -->
+    <Color x:Key="NfNavy">#0B2545</Color>
+    <Color x:Key="NfTeal">#13A89E</Color>
+    <Color x:Key="NfDorado">#F4B400</Color>
+    <Color x:Key="NfFondo">#F4F6FA</Color>
+    <Color x:Key="NfTarjeta">#FFFFFF</Color>
+    <Color x:Key="NfBorde">#DCE2EA</Color>
+    <Color x:Key="NfTexto">#1E293B</Color>
+    <Color x:Key="NfSuave">#64748B</Color>
+    <Color x:Key="NfRojo">#DC2626</Color>
+
+    <!-- ===== Textos ===== -->
+    <Style x:Key="NfTitulo" TargetType="Label">
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{StaticResource NfNavy}" />
+    </Style>
+
+    <Style x:Key="NfSubtitulo" TargetType="Label">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{StaticResource NfSuave}" />
+    </Style>
+
+    <Style x:Key="NfSeccion" TargetType="Label">
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{StaticResource NfNavy}" />
+        <Setter Property="Margin" Value="0,6,0,2" />
+    </Style>
+
+    <Style x:Key="NfEtiqueta" TargetType="Label">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor" Value="{StaticResource NfSuave}" />
+    </Style>
+
+    <Style x:Key="NfKpi" TargetType="Label">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{StaticResource NfNavy}" />
+    </Style>
+
+    <Style x:Key="NfNota" TargetType="Label">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor" Value="{StaticResource NfTexto}" />
+    </Style>
+
+    <!-- ===== Campos ===== -->
+    <Style x:Key="NfEntry" TargetType="Entry">
+        <Setter Property="TextColor" Value="{StaticResource NfTexto}" />
+        <Setter Property="PlaceholderColor" Value="#94A3B8" />
+        <Setter Property="BackgroundColor" Value="{StaticResource NfTarjeta}" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+
+    <Style x:Key="NfPicker" TargetType="Picker">
+        <Setter Property="TextColor" Value="{StaticResource NfTexto}" />
+        <Setter Property="TitleColor" Value="#94A3B8" />
+        <Setter Property="BackgroundColor" Value="{StaticResource NfTarjeta}" />
+    </Style>
+
+    <!-- ===== Tarjetas ===== -->
+    <Style x:Key="NfTarjetaStyle" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource NfTarjeta}" />
+        <Setter Property="Stroke" Value="{StaticResource NfBorde}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <Style x:Key="NfKpiTarjeta" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource NfFondo}" />
+        <Setter Property="Stroke" Value="{StaticResource NfBorde}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+        <Setter Property="Padding" Value="12" />
+    </Style>
+
+    <!-- ===== Botones ===== -->
+    <Style x:Key="NfBotonPrimario" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource NfTeal}" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="HeightRequest" Value="46" />
+    </Style>
+
+    <Style x:Key="NfBotonSecundario" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{StaticResource NfNavy}" />
+        <Setter Property="BorderColor" Value="{StaticResource NfNavy}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="HeightRequest" Value="46" />
+    </Style>
+
+    <Style x:Key="NfBotonPeligro" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{StaticResource NfRojo}" />
+        <Setter Property="BorderColor" Value="{StaticResource NfRojo}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="HeightRequest" Value="38" />
+        <Setter Property="Padding" Value="14,0" />
+    </Style>
+
+    <Style x:Key="NfBotonEditar" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource NfNavy}" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="HeightRequest" Value="38" />
+        <Setter Property="Padding" Value="14,0" />
+    </Style>
+
+</ResourceDictionary>
