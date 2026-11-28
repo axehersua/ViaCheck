@@ -6,15 +6,15 @@
              BackgroundColor="{StaticResource NfFondo}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="32,24" Spacing="18" MaximumWidthRequest="980">
+        <VerticalStackLayout x:Name="Contenido" Padding="32,24" Spacing="18" MaximumWidthRequest="980">
 
             <!-- Encabezado con la marca -->
             <Border Style="{StaticResource NfTarjetaStyle}" BackgroundColor="{StaticResource NfNavy}" Stroke="{StaticResource NfNavy}" Padding="28,22">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="24">
-                    <Border BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,8" VerticalOptions="Center">
+                <Grid x:Name="Cabecera" ColumnDefinitions="Auto,*" ColumnSpacing="24" RowSpacing="14">
+                    <Border x:Name="LogoMarca" BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="12,8" VerticalOptions="Center">
                         <Image Source="nexofin_logo.png" HeightRequest="80" Aspect="AspectFit" />
                     </Border>
-                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="6">
+                    <VerticalStackLayout x:Name="TextoMarca" Grid.Column="1" VerticalOptions="Center" Spacing="6">
                         <Label Text="ViaCheck" FontSize="34" FontAttributes="Bold" TextColor="White" />
                         <Label Text="Simulador Financiero de Viabilidad para E-Commerce" FontSize="16" TextColor="{StaticResource NfTeal}" />
                         <Label Text="«Antes de invertir en publicidad, comprueba si vas a ganar.»" FontSize="14" FontAttributes="Italic" TextColor="#CBD5E1" />
@@ -24,7 +24,7 @@
 
             <!-- Qué hace la app -->
             <Label Text="¿Qué calcula ViaCheck?" Style="{StaticResource NfSeccion}" />
-            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14">
+            <Grid x:Name="Tarjetas" ColumnDefinitions="*,*,*" ColumnSpacing="14" RowSpacing="12">
                 <Border Style="{StaticResource NfTarjetaStyle}">
                     <VerticalStackLayout Spacing="6">
                         <Label Text="Margen neto" FontAttributes="Bold" TextColor="{StaticResource NfNavy}" FontSize="16" />

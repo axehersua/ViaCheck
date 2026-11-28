@@ -34,21 +34,19 @@
                             <BoxView Color="{Binding ColorEstado}" CornerRadius="3" />
 
                             <VerticalStackLayout Grid.Column="1" Spacing="3">
-                                <HorizontalStackLayout Spacing="10">
-                                    <Label Text="{Binding Nombre}" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource NfNavy}" />
-                                    <Label Text="{Binding Estado}" FontSize="13" FontAttributes="Bold" TextColor="{Binding ColorEstado}" VerticalOptions="Center" />
-                                </HorizontalStackLayout>
+                                <Label Text="{Binding Nombre}" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource NfNavy}" />
+                                <Label Text="{Binding Estado}" FontSize="13" FontAttributes="Bold" TextColor="{Binding ColorEstado}" />
                                 <Label Text="{Binding Resumen}" Style="{StaticResource NfNota}" />
                                 <Label Text="{Binding Indicadores}" Style="{StaticResource NfNota}" />
                                 <Label Text="{Binding FechaTexto, StringFormat='Creado: {0}'}" Style="{StaticResource NfEtiqueta}" />
                             </VerticalStackLayout>
 
-                            <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+                            <VerticalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
                                 <Button Text="Editar" Style="{StaticResource NfBotonEditar}"
                                         CommandParameter="{Binding .}" Clicked="Editar_Clicked" />
                                 <Button Text="Eliminar" Style="{StaticResource NfBotonPeligro}"
                                         CommandParameter="{Binding .}" Clicked="Eliminar_Clicked" />
-                            </HorizontalStackLayout>
+                            </VerticalStackLayout>
                         </Grid>
                     </Border>
                 </DataTemplate>

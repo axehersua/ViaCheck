@@ -6,17 +6,17 @@
              BackgroundColor="{StaticResource NfFondo}">
 
     <ScrollView>
-        <Grid Padding="24,18" ColumnDefinitions="*,*" ColumnSpacing="20" RowDefinitions="Auto,*" RowSpacing="12">
+        <Grid x:Name="Raiz" Padding="24,18" ColumnDefinitions="*,*" ColumnSpacing="20" RowDefinitions="Auto,*" RowSpacing="12">
 
             <!-- Encabezado -->
-            <VerticalStackLayout Grid.ColumnSpan="2" Spacing="2">
+            <VerticalStackLayout x:Name="Encabezado" Grid.ColumnSpan="2" Spacing="2">
                 <Label Text="{Binding Titulo}" Style="{StaticResource NfTitulo}" />
                 <Label Text="Los resultados se recalculan automáticamente mientras escribes."
                        Style="{StaticResource NfSubtitulo}" />
             </VerticalStackLayout>
 
             <!-- ===== Columna izquierda: formulario (controles stateful) ===== -->
-            <Border Grid.Row="1" Style="{StaticResource NfTarjetaStyle}" VerticalOptions="Start">
+            <Border x:Name="Formulario" Grid.Row="1" Style="{StaticResource NfTarjetaStyle}" VerticalOptions="Start">
                 <VerticalStackLayout Spacing="8">
                     <Label Text="Producto" Style="{StaticResource NfSeccion}" />
                     <Label Text="Nombre del escenario" Style="{StaticResource NfEtiqueta}" />
@@ -63,7 +63,7 @@
             </Border>
 
             <!-- ===== Columna derecha: resultados (controles stateless) ===== -->
-            <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="12">
+            <VerticalStackLayout x:Name="Resultados" Grid.Row="1" Grid.Column="1" Spacing="12">
 
                 <!-- Alerta visual: verde o rojo -->
                 <Border BackgroundColor="{Binding EstadoFondo}" Stroke="{Binding EstadoColor}" StrokeThickness="2"
@@ -78,7 +78,7 @@
                 </Border>
 
                 <!-- Indicadores -->
-                <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <Grid x:Name="Kpis" ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
                     <Border Style="{StaticResource NfKpiTarjeta}">
                         <VerticalStackLayout Spacing="4">
                             <Label Text="Margen de ganancia neto" Style="{StaticResource NfEtiqueta}" />
