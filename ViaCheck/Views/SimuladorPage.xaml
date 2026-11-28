@@ -23,7 +23,7 @@
                     <Entry Text="{Binding Nombre}" Placeholder="Ej.: Audífonos Bluetooth – Meta Ads" Style="{StaticResource NfEntry}" />
 
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="4">
-                        <Label Text="Precio de venta (USD)" Style="{StaticResource NfEtiqueta}" />
+                        <Label Text="Precio de venta sin IVA (USD)" Style="{StaticResource NfEtiqueta}" />
                         <Label Grid.Column="1" Text="Costo del producto (USD)" Style="{StaticResource NfEtiqueta}" />
                         <Entry Grid.Row="1" Text="{Binding PrecioVenta}" Keyboard="Numeric" Placeholder="0.00" Style="{StaticResource NfEntry}" />
                         <Entry Grid.Row="1" Grid.Column="1" Text="{Binding CostoProducto}" Keyboard="Numeric" Placeholder="0.00" Style="{StaticResource NfEntry}" />
@@ -120,8 +120,9 @@
                 <!-- Punto de equilibrio y detalle -->
                 <Border Style="{StaticResource NfTarjetaStyle}">
                     <VerticalStackLayout Spacing="6">
-                        <Label Text="Punto de equilibrio" Style="{StaticResource NfSeccion}" Margin="0" />
+                        <Label Text="Punto de equilibrio e IVA" Style="{StaticResource NfSeccion}" Margin="0" />
                         <Label Text="{Binding EquilibrioTexto}" Style="{StaticResource NfNota}" />
+                        <Label Text="{Binding IvaTexto}" Style="{StaticResource NfNota}" FontAttributes="Bold" TextColor="{StaticResource NfTeal}" />
                         <Label Text="{Binding DetalleTexto}" Style="{StaticResource NfEtiqueta}" />
                     </VerticalStackLayout>
                 </Border>

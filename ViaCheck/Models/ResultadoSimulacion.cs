@@ -15,5 +15,6 @@ public class ResultadoSimulacion
     public double CacMaximo { get; init; }
     public int? VentasMinimas { get; init; }          // punto de equilibrio
     public double? ConversionMinima { get; init; }    // %
+    public double PrecioConIva { get; init; }         // precio final al consumidor
     public bool EsViable { get; init; }
 }

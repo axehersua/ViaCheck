@@ -89,6 +89,9 @@ public class SimuladorViewModel : BaseViewModel, IQueryAttributable
     private string _detalleTexto = "";
     public string DetalleTexto { get => _detalleTexto; set => SetProperty(ref _detalleTexto, value); }
 
+    private string _ivaTexto = "";
+    public string IvaTexto { get => _ivaTexto; set => SetProperty(ref _ivaTexto, value); }
+
     private string _equilibrioTexto = "";
     public string EquilibrioTexto { get => _equilibrioTexto; set => SetProperty(ref _equilibrioTexto, value); }
 
@@ -170,7 +173,7 @@ public class SimuladorViewModel : BaseViewModel, IQueryAttributable
         if (e.PrecioVenta <= 0 || e.Presupuesto <= 0 || e.CostoPorClic <= 0 || e.TasaConversion <= 0)
         {
             MargenNetoTexto = RoiTexto = UtilidadTexto = VentasTexto = CacRealTexto = CacMaximoTexto = "—";
-            DetalleTexto = EquilibrioTexto = "";
+            DetalleTexto = EquilibrioTexto = IvaTexto = "";
             EstadoTexto = "COMPLETA LOS DATOS";
             EstadoDetalle = "Ingresa el precio, los costos y la campaña para evaluar el proyecto.";
             EstadoColor = Color.FromArgb("#64748B");
@@ -186,6 +189,7 @@ public class SimuladorViewModel : BaseViewModel, IQueryAttributable
         VentasTexto = $"{r.VentasEstimadas} uds.";
         CacRealTexto = r.CacReal is double cac ? $"USD {cac:N2}" : "Sin ventas";
         CacMaximoTexto = $"USD {r.CacMaximo:N2}";
+        IvaTexto = $"Precio final al consumidor con IVA ({CalculadoraFinanciera.TasaIva:P0}): USD {r.PrecioConIva:N2}  (el precio de venta se ingresa sin IVA)";
         DetalleTexto = $"Comisión por venta: USD {r.ComisionPasarela:N2}   ·   Margen por unidad: USD {r.MargenUnitario:N2}   ·   Clics: {r.Clics:N0}";
         EquilibrioTexto = r.VentasMinimas is int vm && r.ConversionMinima is double cm
             ? $"Para no perder necesitas al menos {vm} ventas (conversión mínima de {cm:N2} %)."

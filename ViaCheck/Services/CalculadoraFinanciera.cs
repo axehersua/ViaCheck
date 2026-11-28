@@ -11,6 +11,9 @@ public interface ICalculadoraFinanciera
 // Implementación con las fórmulas definidas en el Progreso 1
 public class CalculadoraFinanciera : ICalculadoraFinanciera
 {
+    // IVA vigente en Ecuador (el precio de venta se ingresa sin IVA)
+    public const double TasaIva = 0.15;
+
     public ResultadoSimulacion Calcular(Escenario e)
     {
         // 1. Comisión de la pasarela por cada venta
@@ -52,6 +55,7 @@ public class CalculadoraFinanciera : ICalculadoraFinanciera
             CacMaximo = cacMaximo,
             VentasMinimas = ventasMinimas,
             ConversionMinima = conversionMinima,
+            PrecioConIva = Math.Round(e.PrecioVenta * (1 + TasaIva), 2, MidpointRounding.AwayFromZero),
             EsViable = viable
         };
     }
